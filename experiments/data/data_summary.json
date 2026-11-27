@@ -1,0 +1,112 @@
+{
+  "created": "2026-11-27T21:57:01+00:00",
+  "sources": {
+    "field_of_study_20261127.csv": {
+      "rows": 215613,
+      "sha256": "da0613483aad477683e76c462b919d5503d7faaebd2a8b3908c61ff729bccaf7"
+    },
+    "institutions_20261127.csv": {
+      "rows": 6272,
+      "sha256": "e1916b877c47b4a017510a0ef290afacd2e852914d3d2c5e8d6d4f20058992fe"
+    }
+  },
+  "key": [
+    "UNITID",
+    "OPEID6",
+    "CIPCODE",
+    "CREDLEV"
+  ],
+  "join": {
+    "rows_before": 215613,
+    "rows_after": 215613,
+    "unmatched_rows": 0,
+    "opeid6_mismatch": 0
+  },
+  "unique": {
+    "UNITID": 5705,
+    "OPEID6": 4920,
+    "CIPCODE": 424,
+    "STABBR": 59
+  },
+  "opeid6_with_several_unitid": 298,
+  "target": {
+    "rows_with_target": 54603,
+    "share_with_target": 0.2532,
+    "unitid_with_target": 4872,
+    "opeid6_with_target": 4111,
+    "by_credlev": {
+      "1": {
+        "rows": 41946,
+        "with_target": 7023
+      },
+      "2": {
+        "rows": 39936,
+        "with_target": 8495
+      },
+      "3": {
+        "rows": 68198,
+        "with_target": 26782
+      },
+      "4": {
+        "rows": 1833,
+        "with_target": 90
+      },
+      "5": {
+        "rows": 35147,
+        "with_target": 9998
+      },
+      "6": {
+        "rows": 11941,
+        "with_target": 1107
+      },
+      "7": {
+        "rows": 2251,
+        "with_target": 696
+      },
+      "8": {
+        "rows": 14361,
+        "with_target": 412
+      }
+    },
+    "by_control": {
+      "Private, for-profit": {
+        "rows": 10265,
+        "with_target": 5741
+      },
+      "Private, nonprofit": {
+        "rows": 69642,
+        "with_target": 15657
+      },
+      "Public": {
+        "rows": 135706,
+        "with_target": 33205
+      }
+    }
+  },
+  "missing_share": {
+    "IPEDSCOUNT1": 0.0852,
+    "IPEDSCOUNT2": 0.0678,
+    "EARN_MDN_4YR": 0.7468,
+    "EARN_COUNT_WNE_4YR": 0.7468,
+    "DEBT_ALL_STGP_ANY_MDN": 0.8279,
+    "DEBT_ALL_STGP_EVAL_MDN": 0.7972,
+    "DEBT_ALL_PP_ANY_MDN": 0.9571,
+    "DEBT_ALL_PP_EVAL_MDN": 0.9672,
+    "ADM_RATE": 0.3817,
+    "TUITIONFEE_IN": 0.0531,
+    "TUITIONFEE_OUT": 0.0531,
+    "UGDS": 0.0079
+  },
+  "missing_share_with_target": {
+    "IPEDSCOUNT1": 0.0344,
+    "IPEDSCOUNT2": 0.0376,
+    "DEBT_ALL_STGP_ANY_MDN": 0.4446,
+    "DEBT_ALL_STGP_EVAL_MDN": 0.3428,
+    "DEBT_ALL_PP_ANY_MDN": 0.8403,
+    "DEBT_ALL_PP_EVAL_MDN": 0.8769,
+    "ADM_RATE": 0.3251,
+    "TUITIONFEE_IN": 0.0858,
+    "TUITIONFEE_OUT": 0.0858,
+    "UGDS": 0.0058
+  }
+}

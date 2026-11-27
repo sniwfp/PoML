@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Zakhar local md
+ТЗ_этап_2_ML.md
+ML_проект_Экономика_высшего_образования_заявка.md
+# Project data (download locally, see data/README.md)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip

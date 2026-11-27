@@ -1,0 +1,7 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+catboost>=1.2
+matplotlib>=3.8
+seaborn>=0.13
+jupyter

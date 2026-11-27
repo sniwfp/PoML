@@ -122,8 +122,8 @@ def download_raw(per_page=50):
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     date = datetime.now(UTC).strftime("%Y%m%d")
-    pd.DataFrame(schools).to_csv(RAW_DIR / f"institutions_{date}.csv", index=False, na_rep="NULL")
-    pd.DataFrame(programs).to_csv(RAW_DIR / f"field_of_study_{date}.csv", index=False, na_rep="NULL")
+    pd.DataFrame(schools).to_csv(RAW_DIR / f"institutions_{date}.csv.gz", index=False, na_rep="NULL")
+    pd.DataFrame(programs).to_csv(RAW_DIR / f"field_of_study_{date}.csv.gz", index=False, na_rep="NULL")
 
 
 def _latest_file(pattern):
@@ -152,8 +152,8 @@ def prepare_data():
     Строки без дохода остаются в датасете, их статус — в колонке TARGET_STATUS.
     Пропуски не заполняются и выбросы не удаляются: это делается внутри фолдов.
     """
-    fos_path = _latest_file("field_of_study_*.csv")
-    inst_path = _latest_file("institutions_*.csv")
+    fos_path = _latest_file("field_of_study_*.csv.gz")
+    inst_path = _latest_file("institutions_*.csv.gz")
     fos = _read_raw(fos_path, API_PROGRAM_FIELDS.values())
     inst = _read_raw(inst_path, API_SCHOOL_FIELDS.values())
 

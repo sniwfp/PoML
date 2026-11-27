@@ -28,7 +28,8 @@ EDA, baseline, групповая валидация, аномалии (IQR и I
 - Не признаки: ID (`row_id`, `UNITID`, `OPEID6`), `DEBT_*`, `EARN_COUNT_*`.
 - Пропуск дохода — `NaN`, не 0. Для обучения — только `TARGET_STATUS == "available"`.
 - Модули ничего не запускают при импорте; запуск — `python -m src.<module>` из корня.
-- Не коммитим `data/raw/`, `data/processed/`, `.env` (ключ API).
+- Исходники `data/raw/*.csv.gz` в Git (менять только вместе с `data/README.md`);
+  не коммитим `data/processed/` и `.env` (ключ API).
 - Не подставляем вымышленные метрики.
 
 ## Данные (выгрузка 2026-11-27)

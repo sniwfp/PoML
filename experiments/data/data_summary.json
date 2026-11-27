@@ -1,13 +1,13 @@
 {
-  "created": "2026-11-27T21:57:01+00:00",
+  "created": "2026-11-27T22:10:35+00:00",
   "sources": {
-    "field_of_study_20261127.csv": {
+    "field_of_study_20261127.csv.gz": {
       "rows": 215613,
-      "sha256": "da0613483aad477683e76c462b919d5503d7faaebd2a8b3908c61ff729bccaf7"
+      "sha256": "13dabfa331ca5b6a941f3623b4eceaeb066840340cac711adaf60fc9c947d87d"
     },
-    "institutions_20261127.csv": {
+    "institutions_20261127.csv.gz": {
       "rows": 6272,
-      "sha256": "e1916b877c47b4a017510a0ef290afacd2e852914d3d2c5e8d6d4f20058992fe"
+      "sha256": "b4e3648187df077b405e3a042912b188d57e7be87ee942442336f53c73abe59c"
     }
   },
   "key": [

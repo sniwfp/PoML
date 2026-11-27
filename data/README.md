@@ -4,26 +4,17 @@
 данные *Most Recent*, полученные через [официальный API](https://collegescorecard.ed.gov/data/api-documentation/).
 Сайт с ZIP-архивами из нашей сети отвечает 403, а API доступен.
 
-Файлы данных в Git не хранятся (`data/raw/` и `data/processed/` в `.gitignore`).
-
-## Получение
-
-**Вариант 1: взять файлы у команды.** Положить `field_of_study_20261127.csv` и
-`institutions_20261127.csv` в `data/raw/`. Так у всех будут одинаковые данные.
-
-**Вариант 2: скачать заново.** Получить ключ на https://api.data.gov/signup/, создать в корне
-файл `.env` со строкой `SCORECARD_API_KEY=<ключ>` и запустить:
-
-```bash
-python -m src.data --download
-```
-
-Загрузка занимает около 10 минут. Если вышел новый релиз, данные будут отличаться от командных.
+Исходные файлы (3,3 МБ в gzip) лежат в репозитории в `data/raw/`, так что у всех одинаковые данные.
+Собранный `data/processed/dataset.csv` в Git не хранится, его делает `python -m src.data`.
 
 | Файл | Строк | sha256 |
 |---|---|---|
-| `field_of_study_20261127.csv` | 215 613 | `da0613483aad477683e76c462b919d5503d7faaebd2a8b3908c61ff729bccaf7` |
-| `institutions_20261127.csv` | 6 272 | `e1916b877c47b4a017510a0ef290afacd2e852914d3d2c5e8d6d4f20058992fe` |
+| `field_of_study_20261127.csv.gz` | 215 613 | `13dabfa331ca5b6a941f3623b4eceaeb066840340cac711adaf60fc9c947d87d` |
+| `institutions_20261127.csv.gz` | 6 272 | `b4e3648187df077b405e3a042912b188d57e7be87ee942442336f53c73abe59c` |
+
+Выгрузка 2026-11-27. Скачать заново (нужен только для обновления данных): получить ключ на
+https://api.data.gov/signup/, создать в корне файл `.env` со строкой `SCORECARD_API_KEY=<ключ>`
+и запустить `python -m src.data --download` (около 10 минут).
 
 ## Подготовка
 

@@ -1,0 +1,12 @@
+{
+  "source_commits": {
+    "origin/dev_zahar": "dace515b13b38fc69057cc9f24d498cf6072f734",
+    "origin/dev_egor": "572f6b345f06cdff325380841a651e88de6988c0",
+    "origin/dev_sonya": "8791ff18e3745b01fbcb8e6a0a60cc3a0fa71455"
+  },
+  "raw_sha256": {
+    "field_of_study_20261127.csv.gz": "13dabfa331ca5b6a941f3623b4eceaeb066840340cac711adaf60fc9c947d87d",
+    "institutions_20261127.csv.gz": "b4e3648187df077b405e3a042912b188d57e7be87ee942442336f53c73abe59c"
+  },
+  "remote_refresh": "git fetch approval timed out twice; existing local refs used"
+}

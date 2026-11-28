@@ -61,18 +61,31 @@ def run_baseline(train_df, cv_splits):
     BASELINE_DIR.mkdir(parents=True, exist_ok=True)
     fold_metrics.to_csv(BASELINE_DIR / "fold_metrics.csv", index=False, float_format="%.8f")
     metrics.to_csv(BASELINE_DIR / "metrics.csv", index=False, float_format="%.8f")
-    _write_report(data, fold_metrics, metrics)
+    _write_report(train_df, fold_metrics, metrics)
     return metrics
 
 
-def _write_report(data, fold_metrics, metrics):
+def _write_report(train_df, fold_metrics, metrics):
     best = metrics.iloc[0]
     lines = [
         "# Валидация и baseline",
         "",
         f"Источник — {DATA_VERSION}. Целевая переменная — `{TARGET}`.",
-        f"В development-выборке {len(data):,} строк с числовым доходом и "
-        f"{data[GROUP_COL].nunique():,} групп.",
+        f"В development-выборке {len(train_df):,} строк с числовым доходом и "
+        f"{train_df[GROUP_COL].nunique():,} групп.",
+    ]
+    split_path = BASELINE_DIR / "splits.csv"
+    if "row_id" in train_df and split_path.is_file():
+        keys = ["row_id", GROUP_COL]
+        assignments = pd.read_csv(split_path, usecols=[*keys, "split"], dtype="string")
+        saved_dev = assignments.loc[assignments["split"].eq("development"), keys]
+        # Отчёт может строиться отдельно от make_splits(), со своей выборкой.
+        current_dev = train_df[keys].astype("string").reset_index(drop=True)
+        if saved_dev.reset_index(drop=True).equals(current_dev):
+            test = assignments.loc[assignments["split"].eq("test")]
+            lines.append(f"В отложенном тесте {len(test):,} строк и {test[GROUP_COL].nunique():,} группы.")
+
+    lines += [
         "",
         f"Разбиение выполнено по `{GROUP_COL}`, чтобы филиалы одного учреждения "
         "оставались в одной части выборки. Строки без числового дохода остаются доступны "

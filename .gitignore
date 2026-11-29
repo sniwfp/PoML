@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Zakhar local md
+ТЗ_этап_2_ML.md
+ML_проект_Экономика_высшего_образования_заявка.md
+# Project data: raw .csv.gz are committed, processed is built locally
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+!data/raw/*.csv.gz

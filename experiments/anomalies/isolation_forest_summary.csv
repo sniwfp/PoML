@@ -1,0 +1,2 @@
+n_rows,n_anomalies,share,n_estimators,max_samples,contamination,random_state,n_jobs,score_direction
+43238,2162,0.05000231278042463,200,auto,0.05,42,1,higher_is_more_anomalous; threshold > 0

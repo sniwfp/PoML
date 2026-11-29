@@ -1,0 +1,16 @@
+row_id,INSTNM,CIPDESC,CREDLEV,CONTROL,STABBR,ADM_RATE,TUITIONFEE_IN,TUITIONFEE_OUT,UGDS,IPEDSCOUNT1,IPEDSCOUNT2,anomaly_score,iqr_flag,if_flag,detectors
+183026_002580_5202_3,Southern New Hampshire University,"Business Administration, Management and Operations.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,5571.0,6202.0,0.2051609853219668,True,True,both
+183026_002580_4201_3,Southern New Hampshire University,"Psychology, General.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,2993.0,3538.0,0.20436181727190572,True,True,both
+183026_002580_5202_5,Southern New Hampshire University,"Business Administration, Management and Operations.",5,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,3485.0,3590.0,0.20436181727190572,True,True,both
+484613_020988_5202_3,University of Phoenix-Arizona,"Business Administration, Management and Operations.",3,"Private, for-profit",AZ,,9552.0,9552.0,85991.0,5923.0,5796.0,0.1953899515437697,True,True,both
+183026_002580_2401_3,Southern New Hampshire University,"Liberal Arts and Sciences, General Studies and Humanities.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,1312.0,1524.0,0.19493987514132538,True,True,both
+133669_001481_2601_3,Florida Atlantic University,"Biology, General.",3,Public,FL,0.6613,4879.0,17324.0,23757.0,389.0,402.0,-5.760899923989982e-06,True,False,iqr_only
+118888_002199_5004_3,Northeastern University Oakland,Design and Applied Arts.,3,"Private, nonprofit",CA,0.1665,71033.0,71033.0,464.0,,1.0,-3.2776209443641235e-05,True,False,iqr_only
+118888_002199_4404_5,Northeastern University Oakland,Public Administration.,5,"Private, nonprofit",CA,0.1665,71033.0,71033.0,464.0,,1.0,-3.2776209443641235e-05,True,False,iqr_only
+243780_001825_1435_3,Purdue University-Main Campus,Industrial Engineering.,3,Public,IN,0.4987,9992.0,28794.0,44503.0,269.0,257.0,-4.720282550207955e-05,True,False,iqr_only
+228796_003661_5138_3,The University of Texas at El Paso,"Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing.",3,Public,TX,0.9992,9772.0,25110.0,21005.0,354.0,392.0,-4.9587486076196896e-05,True,False,iqr_only
+134097_001489_5203_3,Florida State University,Accounting and Related Services.,3,Public,FL,0.2422,5656.0,20116.0,32212.0,137.0,148.0,-0.031122112996084583,False,False,neither
+134097_001489_0301_3,Florida State University,Natural Resources Conservation and Research.,3,Public,FL,0.2422,5656.0,20116.0,32212.0,142.0,155.0,-0.031161768342347185,False,False,neither
+173957_011732_5109_1,Mayo Clinic College of Medicine and Science,"Allied Health Diagnostic, Intervention, and Treatment Professions.",1,"Private, nonprofit",MN,0.3901,3189.0,3189.0,309.0,116.0,131.0,-0.032570328475161725,False,False,neither
+197027_002892_4903_3,United States Merchant Marine Academy,Marine Transportation.,3,Public,NY,0.3424,909.0,909.0,962.0,105.0,94.0,-0.03293906797253909,False,False,neither
+110644_001313_1419_3,University of California-Davis,Mechanical Engineering.,3,Public,CA,0.4183,17346.0,54948.0,32253.0,153.0,151.0,-0.03487324154710425,False,False,neither

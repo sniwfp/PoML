@@ -1,0 +1,26 @@
+row_id,INSTNM,CIPDESC,CREDLEV,CONTROL,STABBR,ADM_RATE,TUITIONFEE_IN,TUITIONFEE_OUT,UGDS,IPEDSCOUNT1,IPEDSCOUNT2,flagged_by
+110468_011117_1310_5,Alliant International University-San Diego,Special Education and Teaching.,5,"Private, for-profit",CA,0.0,15392.0,15392.0,391.0,72.0,88.0,ADM_RATE
+110468_011117_1311_5,Alliant International University-San Diego,Student Counseling and Personnel Services.,5,"Private, for-profit",CA,0.0,15392.0,15392.0,391.0,23.0,71.0,ADM_RATE
+110468_011117_1312_5,Alliant International University-San Diego,"Teacher Education and Professional Development, Specific Levels and Methods.",5,"Private, for-profit",CA,0.0,15392.0,15392.0,391.0,137.0,215.0,ADM_RATE
+110468_011117_4227_5,Alliant International University-San Diego,Research and Experimental Psychology.,5,"Private, for-profit",CA,0.0,15392.0,15392.0,391.0,5.0,14.0,ADM_RATE
+110468_011117_4228_5,Alliant International University-San Diego,"Clinical, Counseling and Applied Psychology.",5,"Private, for-profit",CA,0.0,15392.0,15392.0,391.0,142.0,121.0,ADM_RATE
+192040_002740_3802_3,Jewish Theological Seminary of America,Religion/Religious Studies.,3,"Private, nonprofit",NY,0.4861,76040.0,76040.0,172.0,36.0,37.0,TUITIONFEE_IN
+192040_002740_3802_7,Jewish Theological Seminary of America,Religion/Religious Studies.,7,"Private, nonprofit",NY,0.4861,76040.0,76040.0,172.0,,,TUITIONFEE_IN
+123961_001328_0301_3,University of Southern California,Natural Resources Conservation and Research.,3,"Private, nonprofit",CA,0.0981,75162.0,75162.0,20443.0,47.0,71.0,TUITIONFEE_IN
+123961_001328_0403_5,University of Southern California,"City/Urban, Community, and Regional Planning.",5,"Private, nonprofit",CA,0.0981,75162.0,75162.0,20443.0,80.0,59.0,TUITIONFEE_IN
+123961_001328_0409_3,University of Southern California,Architectural Sciences and Technology.,3,"Private, nonprofit",CA,0.0981,75162.0,75162.0,20443.0,65.0,65.0,TUITIONFEE_IN
+183026_002580_0301_3,Southern New Hampshire University,Natural Resources Conservation and Research.,3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,504.0,554.0,UGDS
+183026_002580_0909_3,Southern New Hampshire University,"Public Relations, Advertising, and Applied Communication.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,608.0,650.0,UGDS
+183026_002580_0909_5,Southern New Hampshire University,"Public Relations, Advertising, and Applied Communication.",5,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,179.0,182.0,UGDS
+183026_002580_1101_2,Southern New Hampshire University,"Computer and Information Sciences, General.",2,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,360.0,427.0,UGDS
+183026_002580_1101_3,Southern New Hampshire University,"Computer and Information Sciences, General.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,620.0,597.0,UGDS
+135717_001506_2401_2,Miami Dade College,"Liberal Arts and Sciences, General Studies and Humanities.",2,Public,FL,,2838.0,9661.0,46182.0,6858.0,6449.0,IPEDSCOUNT1
+138187_006750_2401_2,Valencia College,"Liberal Arts and Sciences, General Studies and Humanities.",2,Public,FL,,2664.0,9576.0,39486.0,6534.0,6079.0,IPEDSCOUNT1
+484613_020988_5202_3,University of Phoenix-Arizona,"Business Administration, Management and Operations.",3,"Private, for-profit",AZ,,9552.0,9552.0,85991.0,5923.0,5796.0,IPEDSCOUNT1
+227182_011145_2401_2,Lone Star College System,"Liberal Arts and Sciences, General Studies and Humanities.",2,Public,TX,,3330.0,9390.0,45188.0,5788.0,6485.0,IPEDSCOUNT1
+183026_002580_5202_3,Southern New Hampshire University,"Business Administration, Management and Operations.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,5571.0,6202.0,IPEDSCOUNT1
+135717_001506_5202_1,Miami Dade College,"Business Administration, Management and Operations.",1,Public,FL,,2838.0,9661.0,46182.0,2412.0,8713.0,IPEDSCOUNT2
+413413_032673_5138_3,Capella University,"Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing.",3,"Private, for-profit",MN,,14328.0,14328.0,18364.0,5561.0,7779.0,IPEDSCOUNT2
+227182_011145_2401_2,Lone Star College System,"Liberal Arts and Sciences, General Studies and Humanities.",2,Public,TX,,3330.0,9390.0,45188.0,5788.0,6485.0,IPEDSCOUNT2
+135717_001506_2401_2,Miami Dade College,"Liberal Arts and Sciences, General Studies and Humanities.",2,Public,FL,,2838.0,9661.0,46182.0,6858.0,6449.0,IPEDSCOUNT2
+183026_002580_5202_3,Southern New Hampshire University,"Business Administration, Management and Operations.",3,"Private, nonprofit",NH,0.9951,18410.0,18410.0,163164.0,5571.0,6202.0,IPEDSCOUNT2

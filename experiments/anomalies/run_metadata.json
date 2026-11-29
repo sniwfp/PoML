@@ -1,0 +1,47 @@
+{
+  "data_version": "College Scorecard Most Recent API, снимок от 2026-11-27",
+  "development_rows": 43238,
+  "development_groups": 3288,
+  "folds": 5,
+  "features": [
+    "CIPCODE",
+    "CREDLEV"
+  ],
+  "anomaly_features": [
+    "ADM_RATE",
+    "TUITIONFEE_IN",
+    "TUITIONFEE_OUT",
+    "UGDS",
+    "IPEDSCOUNT1",
+    "IPEDSCOUNT2"
+  ],
+  "model": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.1,
+    "random_seed": 42,
+    "loss_function": "RMSE",
+    "thread_count": 4,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "isolation_forest": {
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "contamination": 0.05,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "iqr_k": 1.5,
+  "category_missing": "__MISSING__",
+  "python": "3.13.5",
+  "packages": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2"
+  },
+  "development_sha256": "a204b6fa717fd654ceeb00a37a4da05c83c8e9008034b5d371ad4033355be829",
+  "cv_sha256": "1587058cc5ba9ae7ce61144df0fb098e0ad5db7ead0d54a1f53ba14ed39a0d61"
+}

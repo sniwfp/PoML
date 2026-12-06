@@ -1,0 +1,248 @@
+{
+  "S3_ZAHAR_01": {
+    "model": "CatBoost",
+    "feature_set": "program_base",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV"
+    ],
+    "loss_function": "RMSE",
+    "preprocessing": "категории строками, кодирование внутри CatBoost",
+    "protocol": "fixed_cv",
+    "seed": 42,
+    "model_params": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.1
+    }
+  },
+  "S3_ZAHAR_02": {
+    "model": "CatBoost",
+    "feature_set": "program_base",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV"
+    ],
+    "loss_function": "MAE",
+    "preprocessing": "категории строками, кодирование внутри CatBoost",
+    "protocol": "fixed_cv",
+    "seed": 42,
+    "model_params": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.1
+    }
+  },
+  "S3_ZAHAR_03": {
+    "model": "CatBoost",
+    "feature_set": "program_extended",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "loss_function": "MAE",
+    "preprocessing": "категории строками, кодирование внутри CatBoost",
+    "protocol": "fixed_cv",
+    "seed": 42,
+    "model_params": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.1
+    }
+  },
+  "S3_ZAHAR_04": {
+    "model": "RandomForest",
+    "feature_set": "program_base",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV"
+    ],
+    "loss_function": null,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore), обучается на train фолда",
+    "protocol": "fixed_cv",
+    "seed": 42,
+    "model_params": {
+      "n_estimators": 300,
+      "max_features": 0.5,
+      "min_samples_leaf": 3
+    }
+  },
+  "S3_ZAHAR_05": {
+    "model": "RandomForest",
+    "feature_set": "program_extended",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "loss_function": null,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore), обучается на train фолда",
+    "protocol": "fixed_cv",
+    "seed": 42,
+    "model_params": {
+      "n_estimators": 300,
+      "max_features": 0.5,
+      "min_samples_leaf": 3
+    }
+  },
+  "S3_ZAHAR_06": {
+    "model": "CatBoost",
+    "feature_set": "program_extended",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "loss_function": "MAE",
+    "preprocessing": "категории строками, кодирование внутри CatBoost",
+    "protocol": "nested_cv",
+    "seed": 42,
+    "search": {
+      "space": {
+        "iterations": [
+          300,
+          600,
+          1000
+        ],
+        "depth": [
+          4,
+          6,
+          8
+        ],
+        "learning_rate": [
+          0.03,
+          0.1
+        ],
+        "l2_leaf_reg": [
+          1,
+          3,
+          10
+        ]
+      },
+      "trials": 12,
+      "sampler": "ParameterSampler",
+      "cv": "GroupKFold",
+      "folds": 3,
+      "group": "OPEID6",
+      "scoring": "MAE",
+      "best_params_by_outer_fold": {
+        "1": {
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "iterations": 1000,
+          "depth": 8
+        },
+        "2": {
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 1,
+          "iterations": 1000,
+          "depth": 8
+        },
+        "3": {
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "iterations": 1000,
+          "depth": 8
+        },
+        "4": {
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 1,
+          "iterations": 1000,
+          "depth": 8
+        },
+        "5": {
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 1,
+          "iterations": 1000,
+          "depth": 8
+        }
+      }
+    }
+  },
+  "S3_ZAHAR_07": {
+    "model": "RandomForest",
+    "feature_set": "program_extended",
+    "anomaly_policy": "none",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "loss_function": null,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore), обучается на train фолда",
+    "protocol": "nested_cv",
+    "seed": 42,
+    "search": {
+      "space": {
+        "n_estimators": [
+          200,
+          400
+        ],
+        "max_features": [
+          0.2,
+          0.5,
+          1.0
+        ],
+        "min_samples_leaf": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "max_depth": [
+          null,
+          30
+        ]
+      },
+      "trials": 12,
+      "sampler": "ParameterSampler",
+      "cv": "GroupKFold",
+      "folds": 3,
+      "group": "OPEID6",
+      "scoring": "MAE",
+      "best_params_by_outer_fold": {
+        "1": {
+          "n_estimators": 200,
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "max_depth": null
+        },
+        "2": {
+          "n_estimators": 200,
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "max_depth": null
+        },
+        "3": {
+          "n_estimators": 200,
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "max_depth": null
+        },
+        "4": {
+          "n_estimators": 200,
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "max_depth": null
+        },
+        "5": {
+          "n_estimators": 200,
+          "min_samples_leaf": 1,
+          "max_features": 0.5,
+          "max_depth": null
+        }
+      }
+    }
+  }
+}

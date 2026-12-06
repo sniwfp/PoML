@@ -2,9 +2,9 @@
 
 Используем снимок College Scorecard от 27.11.2026 и назначения второго этапа из
 `experiments/baseline/splits.csv`. Функция `src.stage3_evaluation.load_verified_development()`
-сверяет результат `make_splits()` с сохранённым файлом, оставляет копию в
-`data/processed/stage3_splits_reference.csv` и возвращает development, пять внешних фолдов,
-точную MAE базовой медианы и SHA-256 разбиения. Отложенный test остаётся на этап 4.
+берёт development-строки и пять внешних фолдов прямо из этого файла (не пересчитывает
+`GroupKFold`, результат которого зависит от версии scikit-learn) и возвращает development,
+фолды, точную MAE базовой медианы и SHA-256 разбиения. Отложенный test остаётся на этап 4.
 
 Каждому эксперименту присваиваем уникальный ID с префиксом `S3_EGOR_`,
 `S3_SONYA_`, `S3_ZAHAR_` или `S3_SANYA_`. Во всех запусках сохраняем одни и те же

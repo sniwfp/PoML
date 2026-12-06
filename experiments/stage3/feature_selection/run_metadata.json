@@ -1,0 +1,22 @@
+{
+  "data_version": "College Scorecard Most Recent API, снимок от 2026-11-27",
+  "splits_sha256": "619d87a2ad8dcbcd4cec16bad10e90eee86f7227fccccc5ee70724b1aa162633",
+  "baseline_mae": 9990.25289894,
+  "development_rows": 43238,
+  "development_groups": 3288,
+  "outer_cv": {
+    "method": "GroupKFold",
+    "folds": 5,
+    "group": "OPEID6"
+  },
+  "holdout_evaluated": false,
+  "min_group_rows": 100,
+  "linear_comparison_id": "S3_EGOR_06",
+  "min_matched_cip_rows_per_credential": 30,
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}

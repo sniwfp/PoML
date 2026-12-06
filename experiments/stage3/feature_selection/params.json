@@ -1,0 +1,123 @@
+{
+  "S3_SONYA_01": {
+    "model": "Ridge",
+    "feature_set": "program_base",
+    "anomaly_policy": "none",
+    "model_params": {
+      "alpha": 1.0,
+      "solver": "lsqr",
+      "tol": 1e-08
+    },
+    "seed": 42,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore)",
+    "protocol": "fixed_cv",
+    "features": [
+      "CIPCODE",
+      "CREDLEV"
+    ]
+  },
+  "S3_SONYA_02": {
+    "model": "Ridge",
+    "feature_set": "program_extended",
+    "anomaly_policy": "none",
+    "model_params": {
+      "alpha": 1.0,
+      "solver": "lsqr",
+      "tol": 1e-08
+    },
+    "seed": 42,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore)",
+    "protocol": "fixed_cv",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ]
+  },
+  "S3_SONYA_03": {
+    "model": "Ridge",
+    "feature_set": "base_plus_CIP2",
+    "anomaly_policy": "none",
+    "model_params": {
+      "alpha": 1.0,
+      "solver": "lsqr",
+      "tol": 1e-08
+    },
+    "seed": 42,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore)",
+    "protocol": "fixed_cv",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2"
+    ]
+  },
+  "S3_SONYA_04": {
+    "model": "Ridge",
+    "feature_set": "base_plus_CIP_CREDLEV",
+    "anomaly_policy": "none",
+    "model_params": {
+      "alpha": 1.0,
+      "solver": "lsqr",
+      "tol": 1e-08
+    },
+    "seed": 42,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore)",
+    "protocol": "fixed_cv",
+    "features": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP_CREDLEV"
+    ]
+  },
+  "S3_SONYA_05": {
+    "model": "Ridge",
+    "feature_set": "selected",
+    "anomaly_policy": "none",
+    "model_params": {
+      "alpha": 1.0,
+      "solver": "lsqr",
+      "tol": 1e-08
+    },
+    "seed": 42,
+    "preprocessing": "OneHotEncoder(handle_unknown=ignore)",
+    "protocol": "nested_cv",
+    "features": null,
+    "search": {
+      "cv": "GroupKFold",
+      "folds": 3,
+      "group": "OPEID6",
+      "scoring": "MAE",
+      "candidates": {
+        "program_base": [
+          "CIPCODE",
+          "CREDLEV"
+        ],
+        "program_extended": [
+          "CIPCODE",
+          "CREDLEV",
+          "CIP2",
+          "CIP_CREDLEV"
+        ],
+        "base_plus_CIP2": [
+          "CIPCODE",
+          "CREDLEV",
+          "CIP2"
+        ],
+        "base_plus_CIP_CREDLEV": [
+          "CIPCODE",
+          "CREDLEV",
+          "CIP_CREDLEV"
+        ]
+      },
+      "selected_by_outer_fold": {
+        "1": "program_extended",
+        "2": "program_extended",
+        "3": "program_extended",
+        "4": "program_extended",
+        "5": "program_extended"
+      }
+    }
+  }
+}

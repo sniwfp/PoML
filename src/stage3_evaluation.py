@@ -1,14 +1,13 @@
 """Общая проверка разбиения и метрик третьего этапа."""
 
 import hashlib
-from tempfile import TemporaryDirectory
-from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from config import BASELINE_DIR, ROOT, TARGET
+from config import BASELINE_DIR, GROUP_COL, N_SPLITS, ROOT, TARGET
 from src.data import DATASET_PATH, load_data, prepare_data
-from src.validation import calculate_metrics, make_splits
+from src.validation import calculate_metrics
 
 STAGE3_DIR = ROOT / "experiments" / "stage3"
 BASELINE_NAME = "cip_credential_median"
@@ -16,27 +15,31 @@ METRICS = ["mae", "rmse", "r2"]
 
 
 def load_verified_development():
-    """Воспроизвести разбиение этапа 2, не перезаписывая его CSV."""
-    reference = (BASELINE_DIR / "splits.csv").read_bytes()
+    """Development и пять фолдов этапа 2 из сохранённого splits.csv.
+
+    Фолды не пересчитываются через make_splits(): GroupKFold в разных версиях
+    scikit-learn раскладывает группы по-разному, и результат зависел бы от версии.
+    """
+    reference = BASELINE_DIR / "splits.csv"
+    splits = pd.read_csv(reference, dtype=str)
+    splits = splits[splits["split"].eq("development")].reset_index(drop=True)
     if not DATASET_PATH.is_file():
         prepare_data()
 
-    backup = DATASET_PATH.parent / "stage3_splits_reference.csv"
-    try:
-        with backup.open("xb") as stream:
-            stream.write(reference)
-    except FileExistsError:
-        if backup.read_bytes() != reference:
-            raise ValueError("Разбиение не совпадает с сохранённой копией этапа 2.")
+    dev_df = load_data().set_index("row_id").loc[splits["row_id"]].reset_index()
+    if not dev_df[GROUP_COL].eq(splits[GROUP_COL]).all() or dev_df[TARGET].isna().any():
+        raise ValueError("Датасет не совпадает с разбиением этапа 2.")
 
-    with TemporaryDirectory(prefix="poml-splits-") as directory:
-        dev_df, _, cv_splits = make_splits(load_data(), output_dir=directory)
-        if (Path(directory) / "splits.csv").read_bytes() != reference:
-            raise ValueError("Воспроизведённые назначения отличаются от этапа 2.")
+    folds = splits["validation_fold"].astype(int).to_numpy()
+    cv_splits = [(np.flatnonzero(folds != k), np.flatnonzero(folds == k))
+                 for k in range(1, N_SPLITS + 1)]
+    for fit_idx, val_idx in cv_splits:
+        if dev_df[GROUP_COL].iloc[fit_idx].isin(dev_df[GROUP_COL].iloc[val_idx]).any():
+            raise ValueError(f"Группа {GROUP_COL} попала и в train, и в validation.")
 
     baseline_table = pd.read_csv(BASELINE_DIR / "metrics.csv")
     baseline_mae = baseline_table.loc[baseline_table["baseline"].eq(BASELINE_NAME), "mae_mean"].item()
-    return dev_df, cv_splits, float(baseline_mae), hashlib.sha256(reference).hexdigest()
+    return dev_df, cv_splits, float(baseline_mae), hashlib.sha256(reference.read_bytes()).hexdigest()
 
 
 def evaluate_predictions(dev_df, cv_splits, predictions, experiments, baseline_mae):

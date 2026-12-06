@@ -3,7 +3,6 @@
     python -m src.ensemble_models
 """
 
-import hashlib
 import json
 import platform
 from importlib.metadata import version
@@ -17,10 +16,9 @@ from sklearn.model_selection import GroupKFold, ParameterSampler
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from config import BASELINE_DIR, DATA_VERSION, GROUP_COL, N_SPLITS, RANDOM_STATE, TARGET, TEST_SIZE
-from src.data import DATASET_PATH, load_data, prepare_data
+from config import DATA_VERSION, GROUP_COL, N_SPLITS, RANDOM_STATE, TARGET, TEST_SIZE
 from src.features import build_features, get_feature_columns
-from src.stage3_evaluation import BASELINE_NAME, STAGE3_DIR, evaluate_predictions
+from src.stage3_evaluation import STAGE3_DIR, evaluate_predictions, load_verified_development
 
 OUT_DIR = STAGE3_DIR / "ensembles"
 THREADS = 6
@@ -57,32 +55,6 @@ EXPERIMENTS = {
     "S3_ZAHAR_06": ("CatBoost", "program_extended", "MAE", True),
     "S3_ZAHAR_07": ("RandomForest", "program_extended", None, True),
 }
-
-
-def load_development():
-    """Development и пять фолдов этапа 2 по сохранённому splits.csv.
-
-    GroupKFold в разных версиях scikit-learn раскладывает группы по фолдам
-    по-разному, поэтому назначения берём из файла, а не пересчитываем.
-    """
-    reference = BASELINE_DIR / "splits.csv"
-    splits = pd.read_csv(reference, dtype=str)
-    splits = splits[splits["split"].eq("development")].reset_index(drop=True)
-    if not DATASET_PATH.is_file():
-        prepare_data()
-    dev_df = load_data().set_index("row_id").loc[splits["row_id"]].reset_index()
-    if not dev_df[GROUP_COL].eq(splits[GROUP_COL]).all() or dev_df[TARGET].isna().any():
-        raise ValueError("Датасет не совпадает с разбиением этапа 2.")
-
-    folds = splits["validation_fold"].astype(int).to_numpy()
-    cv_splits = [(np.flatnonzero(folds != k), np.flatnonzero(folds == k)) for k in range(1, N_SPLITS + 1)]
-    for fit_idx, val_idx in cv_splits:
-        if dev_df[GROUP_COL].iloc[fit_idx].isin(dev_df[GROUP_COL].iloc[val_idx]).any():
-            raise ValueError("Группа попала и в train, и в validation.")
-
-    baseline = pd.read_csv(BASELINE_DIR / "metrics.csv").set_index("baseline")
-    sha256 = hashlib.sha256(reference.read_bytes()).hexdigest()
-    return dev_df, cv_splits, float(baseline.loc[BASELINE_NAME, "mae_mean"]), sha256
 
 
 def make_model(model_name, categorical, loss, params):
@@ -181,4 +153,4 @@ def save_results(fold_metrics, metrics, oof, trials, parameters, dev_df, baselin
 
 
 if __name__ == "__main__":
-    print(run_ensembles(*load_development()).to_string(index=False))
+    print(run_ensembles(*load_verified_development()).to_string(index=False))

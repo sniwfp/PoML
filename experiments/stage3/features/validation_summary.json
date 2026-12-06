@@ -1,0 +1,194 @@
+{
+  "data_version": "College Scorecard Most Recent API, снимок от 2026-11-27",
+  "raw_sha256": {
+    "field_of_study_20261127.csv.gz": "13dabfa331ca5b6a941f3623b4eceaeb066840340cac711adaf60fc9c947d87d",
+    "institutions_20261127.csv.gz": "b4e3648187df077b405e3a042912b188d57e7be87ee942442336f53c73abe59c"
+  },
+  "splits_sha256": "619d87a2ad8dcbcd4cec16bad10e90eee86f7227fccccc5ee70724b1aa162633",
+  "split_backup": "data/processed/stage3_splits_reference.csv",
+  "development_rows": 43238,
+  "holdout_rows": 11365,
+  "development_groups": 3288,
+  "folds": 5,
+  "fold_checks": [
+    {
+      "feature_set": "program_base",
+      "fold": 1,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 11,
+        "CREDLEV": 0
+      }
+    },
+    {
+      "feature_set": "program_base",
+      "fold": 2,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 13,
+        "CREDLEV": 0
+      }
+    },
+    {
+      "feature_set": "program_base",
+      "fold": 3,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 8,
+        "CREDLEV": 0
+      }
+    },
+    {
+      "feature_set": "program_base",
+      "fold": 4,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 3,
+        "CREDLEV": 0
+      }
+    },
+    {
+      "feature_set": "program_base",
+      "fold": 5,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 5,
+        "CREDLEV": 0
+      }
+    },
+    {
+      "feature_set": "program_extended",
+      "fold": 1,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 11,
+        "CREDLEV": 0,
+        "CIP2": 3,
+        "CIP_CREDLEV": 70
+      }
+    },
+    {
+      "feature_set": "program_extended",
+      "fold": 2,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 13,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 102
+      }
+    },
+    {
+      "feature_set": "program_extended",
+      "fold": 3,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 8,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 68
+      }
+    },
+    {
+      "feature_set": "program_extended",
+      "fold": 4,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 3,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 65
+      }
+    },
+    {
+      "feature_set": "program_extended",
+      "fold": 5,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 5,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 62
+      }
+    },
+    {
+      "feature_set": "all_allowed",
+      "fold": 1,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 11,
+        "CREDLEV": 0,
+        "CIP2": 3,
+        "CIP_CREDLEV": 70
+      }
+    },
+    {
+      "feature_set": "all_allowed",
+      "fold": 2,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 13,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 102
+      }
+    },
+    {
+      "feature_set": "all_allowed",
+      "fold": 3,
+      "train_rows": 34590,
+      "validation_rows": 8648,
+      "unknown_categories": {
+        "CIPCODE": 8,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 68
+      }
+    },
+    {
+      "feature_set": "all_allowed",
+      "fold": 4,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 3,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 65
+      }
+    },
+    {
+      "feature_set": "all_allowed",
+      "fold": 5,
+      "train_rows": 34591,
+      "validation_rows": 8647,
+      "unknown_categories": {
+        "CIPCODE": 5,
+        "CREDLEV": 0,
+        "CIP2": 0,
+        "CIP_CREDLEV": 62
+      }
+    }
+  ],
+  "registered_fields": 30,
+  "allowed_fields": [
+    "CIP2",
+    "CIPCODE",
+    "CIP_CREDLEV",
+    "CREDLEV"
+  ],
+  "anomaly_policy": "none: all detector fields are unconfirmed",
+  "test_used_for_features_or_metrics": false
+}

@@ -1,0 +1,27 @@
+{
+  "program_base": {
+    "categorical": [
+      "CIPCODE",
+      "CREDLEV"
+    ],
+    "numerical": []
+  },
+  "program_extended": {
+    "categorical": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "numerical": []
+  },
+  "all_allowed": {
+    "categorical": [
+      "CIPCODE",
+      "CREDLEV",
+      "CIP2",
+      "CIP_CREDLEV"
+    ],
+    "numerical": []
+  }
+}

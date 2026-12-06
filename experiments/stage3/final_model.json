@@ -1,0 +1,103 @@
+{
+  "experiment_id": "S3_EGOR_06",
+  "model": "Ridge",
+  "feature_set": "program_extended",
+  "features": [
+    "CIPCODE",
+    "CREDLEV",
+    "CIP2",
+    "CIP_CREDLEV"
+  ],
+  "preprocessing": {
+    "categorical": "OneHotEncoder(handle_unknown=ignore)",
+    "numerical": []
+  },
+  "params": {
+    "alpha": 3.0,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": null,
+    "positive": false,
+    "random_state": null,
+    "solver": "lsqr",
+    "tol": 1e-08
+  },
+  "random_state": 42,
+  "anomaly_policy": "none",
+  "selection": {
+    "metric": "MAE",
+    "mae_mean": 9975.8289536,
+    "baseline_mae_mean": 9990.25289894,
+    "delta_mae": -14.4239453400005,
+    "improvement_pct": 0.1443801822227236,
+    "outer_folds_better_than_baseline": 3,
+    "outer_cv": {
+      "method": "GroupKFold",
+      "folds": 5,
+      "group": "OPEID6",
+      "splits_sha256": "619d87a2ad8dcbcd4cec16bad10e90eee86f7227fccccc5ee70724b1aa162633",
+      "assignments": "experiments/baseline/splits.csv"
+    },
+    "alpha_by_outer_fold": {
+      "1": 3.0,
+      "2": 3.0,
+      "3": 3.0,
+      "4": 3.0,
+      "5": 3.0
+    },
+    "comparison": "experiments/stage3/comparison.csv"
+  },
+  "full_development_search": {
+    "method": "GroupKFold",
+    "folds": 3,
+    "group": "OPEID6",
+    "rows": 43238,
+    "scoring": "neg_mean_absolute_error",
+    "alpha_grid": [
+      0.01,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0
+    ],
+    "selected_alpha": 3.0,
+    "trials": [
+      {
+        "alpha": 0.01,
+        "mae_mean": 10046.499809014573
+      },
+      {
+        "alpha": 0.1,
+        "mae_mean": 10038.616496543562
+      },
+      {
+        "alpha": 0.3,
+        "mae_mean": 10025.162391570762
+      },
+      {
+        "alpha": 1.0,
+        "mae_mean": 10002.557585962591
+      },
+      {
+        "alpha": 3.0,
+        "mae_mean": 9994.044790352864
+      },
+      {
+        "alpha": 10.0,
+        "mae_mean": 10041.516225155576
+      },
+      {
+        "alpha": 30.0,
+        "mae_mean": 10216.285716971723
+      },
+      {
+        "alpha": 100.0,
+        "mae_mean": 10666.216381637738
+      }
+    ]
+  },
+  "holdout_evaluated": false
+}

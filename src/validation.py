@@ -1,5 +1,7 @@
 """Единое разбиение по учреждениям и метрики регрессии."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
@@ -14,8 +16,8 @@ def _check_disjoint(left, right):
             raise ValueError(f"Обнаружено пересечение выборок по {column}.")
 
 
-def make_splits(df):
-    """Вернуть development, отложенный тест и позиционные индексы фолдов."""
+def make_splits(df, *, output_dir=None):
+    """Вернуть выборки и фолды, записав назначения в указанную папку."""
     target = pd.to_numeric(df[TARGET], errors="coerce")
     usable = target.notna() & np.isfinite(target)
     labeled = df.loc[usable].copy()
@@ -61,8 +63,9 @@ def make_splits(df):
     development = train_df[columns].assign(split="development", validation_fold=fold_numbers)
     holdout_rows = test_df[columns].assign(split="test", validation_fold=pd.NA)
     assignments = pd.concat([development, holdout_rows], ignore_index=True)
-    BASELINE_DIR.mkdir(parents=True, exist_ok=True)
-    assignments.to_csv(BASELINE_DIR / "splits.csv", index=False)
+    output_dir = BASELINE_DIR if output_dir is None else Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    assignments.to_csv(output_dir / "splits.csv", index=False)
     return train_df, test_df, cv_splits
 
 

@@ -1,0 +1,25 @@
+{
+  "split_sha256": "619d87a2ad8dcbcd4cec16bad10e90eee86f7227fccccc5ee70724b1aa162633",
+  "seed": 42,
+  "global_test_rows": 512,
+  "background_development_rows": 128,
+  "lime_training_rows": 43238,
+  "lime_samples_per_case": 8000,
+  "lime_instance_mixture_weight": 0.5,
+  "cases": {
+    "233301_003734_3105_3": "Обычная по величине ошибка Ridge",
+    "190150_002707_2202_8": "Крупнейшая ошибка Ridge",
+    "199193_002972_1428_5": "Наибольшее расхождение моделей"
+  },
+  "max_prediction_diff_usd": {
+    "Ridge": 0.01612640825624112,
+    "S2_BASE": 0.0
+  },
+  "versions": {
+    "shap": "0.54.1",
+    "lime": "0.2.0.1",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

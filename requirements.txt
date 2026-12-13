@@ -5,3 +5,5 @@ catboost>=1.2
 matplotlib>=3.8
 seaborn>=0.13
 jupyter
+shap==0.54.1
+lime==0.2.0.1

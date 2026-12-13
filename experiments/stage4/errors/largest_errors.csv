@@ -1,0 +1,16 @@
+row_id,INSTNM,STABBR,CIPDESC,credential,pair_in_dev,EARN_MDN_4YR,Ridge,S2_BASE,error_Ridge
+190150_002707_2202_8,Columbia University in the City of New York,NY,Legal Research and Advanced Professional Studies.,8 Сертификат после магистратуры,2.0,312330.0,97293.0,95924.0,-215037.0
+190150_002707_2201_7,Columbia University in the City of New York,NY,Law.,7 Профессиональная степень,139.0,308943.0,111434.0,100096.0,-197509.0
+147767_001739_2201_7,Northwestern University,IL,Law.,7 Профессиональная степень,139.0,291132.0,111434.0,100096.0,-179698.0
+144050_001774_2201_7,University of Chicago,IL,Law.,7 Профессиональная степень,139.0,279203.0,111434.0,100096.0,-167769.0
+211440_003242_1107_3,Carnegie Mellon University,PA,Computer Science.,3 Бакалавриат,268.0,268121.0,106756.0,100616.0,-161365.0
+190150_002707_5202_5,Columbia University in the City of New York,NY,"Business Administration, Management and Operations.",5 Магистратура,674.0,251708.0,101618.0,94971.0,-150090.0
+211440_003242_1410_3,Carnegie Mellon University,PA,"Electrical, Electronics, and Communications Engineering.",3 Бакалавриат,201.0,250168.0,100877.0,98871.0,-149291.0
+147767_001739_5202_5,Northwestern University,IL,"Business Administration, Management and Operations.",5 Магистратура,674.0,244399.0,101618.0,94971.0,-142781.0
+144050_001774_5202_5,University of Chicago,IL,"Business Administration, Management and Operations.",5 Магистратура,674.0,243256.0,101618.0,94971.0,-141638.0
+147767_001739_5201_5,Northwestern University,IL,"Business/Commerce, General.",5 Магистратура,60.0,240637.0,112202.0,107167.0,-128435.0
+110653_001314_5107_5,University of California-Irvine,CA,Health and Medical Administrative Services.,5 Магистратура,178.0,215277.0,92463.0,89748.0,-122814.0
+110635_001312_2201_7,University of California-Berkeley,CA,Law.,7 Профессиональная степень,139.0,226996.0,111434.0,100096.0,-115562.0
+210605_003231_4603_1,Community College of Allegheny County,PA,Electrical and Power Transmission Installers.,1 Сертификат,127.0,174649.0,59516.0,54434.0,-115133.0
+120883_001329_3099_3,University of the Pacific,CA,"Multi/Interdisciplinary Studies, Other.",3 Бакалавриат,174.0,171261.0,56882.0,54866.0,-114379.0
+211440_003242_5202_5,Carnegie Mellon University,PA,"Business Administration, Management and Operations.",5 Магистратура,674.0,208503.0,101618.0,94971.0,-106885.0
